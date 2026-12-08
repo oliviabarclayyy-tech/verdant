@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { NAV_LINKS, SERVICES, type ServiceId } from '../data/studioData';
-import { SITE_CONFIG, STUDIO_IMAGES } from '../config/siteConfig';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { VerdantLogoMark } from './VerdantLogoMark';
 
 interface NavbarProps {
@@ -12,31 +12,13 @@ interface NavbarProps {
   onRequestBundle: () => void;
 }
 
-const SERVICE_MENU_THUMBS: Record<ServiceId, { src: string; hint: string }> = {
-  'sales-strategy': {
-    src: STUDIO_IMAGES.salesStrategy,
-    hint: 'Offers, pipeline & deal flow',
-  },
-  'web-development': {
-    src: STUDIO_IMAGES.webDev,
-    hint: 'Custom builds & redesigns',
-  },
-  'business-automation': {
-    src: STUDIO_IMAGES.automationHub,
-    hint: 'CRM, onboarding & workflows',
-  },
-  'email-marketing': {
-    src: STUDIO_IMAGES.emailKlaviyo,
-    hint: 'Klaviyo flows & campaigns',
-  },
-  'youtube-strategy': {
-    src: STUDIO_IMAGES.youtube,
-    hint: 'Packaging, hooks & scripts',
-  },
-  ghostwriting: {
-    src: STUDIO_IMAGES.ghostwriting,
-    hint: 'Books, essays & LinkedIn',
-  },
+const SERVICE_MENU_HINTS: Record<ServiceId, string> = {
+  'sales-strategy': 'Offers, pipeline & deal flow',
+  'web-development': 'Custom builds & redesigns',
+  'business-automation': 'CRM, onboarding & workflows',
+  'email-marketing': 'Klaviyo flows & campaigns',
+  'youtube-strategy': 'Packaging, hooks & scripts',
+  ghostwriting: 'Books, essays & LinkedIn',
 };
 
 export function Navbar({
@@ -155,10 +137,10 @@ export function Navbar({
           </span>
         </a>
 
-        {/* Zone 2: 5 concise single-line text links (with Services dropdown) */}
+        {/* Zone 2: 6 concise single-line text links (with Services dropdown) */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-8 xl:gap-10"
+          className="hidden lg:flex items-center gap-7 xl:gap-9"
         >
           {NAV_LINKS.map((link) => {
             const sectionId = link.href.replace('#', '');
@@ -208,7 +190,7 @@ export function Navbar({
                       id="desktop-services-dropdown"
                       role="menu"
                       aria-label="Verdant Studio services"
-                      className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[640px] max-w-[calc(100vw-2rem)]"
+                      className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[540px] max-w-[calc(100vw-2rem)]"
                     >
                       <div className="bg-[#051B11]/98 backdrop-blur-xl border border-[#C6A45A]/35 rounded-[6px] shadow-[0_24px_60px_rgba(0,0,0,0.52)] overflow-hidden">
                         {/* Subtle top label row */}
@@ -230,43 +212,32 @@ export function Navbar({
                           </button>
                         </div>
 
-                        {/* 2-Column Clean Service Options Grid */}
+                        {/* 2-Column Clean Typographic Service Options Grid */}
                         <div className="p-2.5 grid grid-cols-2 gap-1.5">
-                          {SERVICES.map((service) => {
-                            const meta = SERVICE_MENU_THUMBS[service.id];
-                            return (
-                              <button
-                                key={service.id}
-                                type="button"
-                                role="menuitem"
-                                onClick={() => handleSelectServiceItem(service.id)}
-                                className="group flex items-center gap-3 p-2.5 rounded-[4px] text-left border border-transparent hover:border-[#C6A45A]/35 hover:bg-[#102C23]/90 transition-colors duration-150 cursor-pointer"
-                              >
-                                <span className="w-12 h-9 rounded-[2px] overflow-hidden border border-[#C6A45A]/25 shrink-0 bg-[#0B1F19] block">
-                                  <img
-                                    src={meta.src}
-                                    alt=""
-                                    aria-hidden="true"
-                                    referrerPolicy="no-referrer"
-                                    className="w-full h-full object-cover scale-[1.08] transition-transform duration-300 group-hover:scale-[1.15]"
-                                  />
-                                </span>
-                                <span className="min-w-0 flex-1">
-                                  <span className="flex items-baseline gap-1.5">
-                                    <span className="font-display text-xs text-[#C6A45A] tabular-nums shrink-0">
-                                      {service.number}
-                                    </span>
-                                    <span className="text-[13px] font-medium text-[#F7F4EC] group-hover:text-[#F8D97B] truncate transition-colors">
-                                      {service.shortTitle}
-                                    </span>
+                          {SERVICES.map((service) => (
+                            <button
+                              key={service.id}
+                              type="button"
+                              role="menuitem"
+                              onClick={() => handleSelectServiceItem(service.id)}
+                              className="group flex items-start justify-between gap-2.5 px-3.5 py-3 rounded-[4px] text-left border border-transparent hover:border-[#C6A45A]/30 hover:bg-[#102C23]/90 transition-colors duration-150 cursor-pointer"
+                            >
+                              <span className="min-w-0 flex-1">
+                                <span className="flex items-baseline gap-2">
+                                  <span className="font-display text-xs text-[#C6A45A] tabular-nums shrink-0">
+                                    {service.number}
                                   </span>
-                                  <span className="block text-[11px] text-[#F5F0E4]/62 truncate mt-0.5">
-                                    {meta.hint}
+                                  <span className="text-[13.5px] font-medium text-[#F7F4EC] group-hover:text-[#F8D97B] truncate transition-colors">
+                                    {service.shortTitle}
                                   </span>
                                 </span>
-                              </button>
-                            );
-                          })}
+                                <span className="block pl-6 text-[11.5px] text-[#F5F0E4]/62 truncate mt-0.5">
+                                  {SERVICE_MENU_HINTS[service.id]}
+                                </span>
+                              </span>
+                              <ArrowRight className="w-3.5 h-3.5 text-[#C6A45A]/0 group-hover:text-[#F8D97B] shrink-0 mt-0.5 transition-colors duration-150" />
+                            </button>
+                          ))}
                         </div>
 
                         {/* Dropdown Footer Prompt */}
@@ -382,36 +353,27 @@ export function Navbar({
                     </button>
 
                     {mobileServicesOpen && (
-                      <div className="pb-3 pl-1 space-y-1">
-                        {SERVICES.map((service) => {
-                          const meta = SERVICE_MENU_THUMBS[service.id];
-                          return (
-                            <button
-                              key={service.id}
-                              type="button"
-                              onClick={() => handleSelectServiceItem(service.id)}
-                              className="w-full flex items-center gap-3 p-2.5 rounded-[4px] text-left hover:bg-[#102C23] transition-colors cursor-pointer"
-                            >
-                              <span className="w-10 h-7 rounded-[2px] overflow-hidden border border-[#C6A45A]/25 shrink-0 block bg-[#0B1F19]">
-                                <img
-                                  src={meta.src}
-                                  alt=""
-                                  aria-hidden="true"
-                                  referrerPolicy="no-referrer"
-                                  className="w-full h-full object-cover scale-[1.08]"
-                                />
+                      <div className="pb-3 pl-2 space-y-0.5 border-l border-[#C6A45A]/20 ml-1">
+                        {SERVICES.map((service) => (
+                          <button
+                            key={service.id}
+                            type="button"
+                            onClick={() => handleSelectServiceItem(service.id)}
+                            className="w-full flex items-baseline gap-2.5 px-3 py-2 rounded-[4px] text-left hover:bg-[#102C23] transition-colors cursor-pointer"
+                          >
+                            <span className="font-display text-xs text-[#C6A45A] tabular-nums shrink-0">
+                              {service.number}
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block text-sm font-medium text-[#F5F0E4] truncate">
+                                {service.shortTitle}
                               </span>
-                              <span className="min-w-0 flex-1">
-                                <span className="block text-sm font-medium text-[#F5F0E4] truncate">
-                                  {service.number} {service.shortTitle}
-                                </span>
-                                <span className="block text-[11px] text-[#F5F0E4]/60 truncate">
-                                  {meta.hint}
-                                </span>
+                              <span className="block text-[11.5px] text-[#F5F0E4]/58 truncate">
+                                {SERVICE_MENU_HINTS[service.id]}
                               </span>
-                            </button>
-                          );
-                        })}
+                            </span>
+                          </button>
+                        ))}
                         <button
                           type="button"
                           onClick={() => {

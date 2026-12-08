@@ -2,20 +2,10 @@ import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { NAV_LINKS, SERVICES, type ServiceId } from '../data/studioData';
 import {
   SITE_CONFIG,
-  STUDIO_IMAGES,
   buildWhatsAppUrl,
   formatWhatsAppDisplay,
 } from '../config/siteConfig';
 import { VerdantLogoMark } from './VerdantLogoMark';
-
-const FOOTER_SERVICE_THUMBS: Record<ServiceId, string> = {
-  'sales-strategy': STUDIO_IMAGES.salesStrategy,
-  'web-development': STUDIO_IMAGES.webDev,
-  'business-automation': STUDIO_IMAGES.automationHub,
-  'email-marketing': STUDIO_IMAGES.emailKlaviyo,
-  'youtube-strategy': STUDIO_IMAGES.youtube,
-  ghostwriting: STUDIO_IMAGES.ghostwriting,
-};
 
 interface FooterProps {
   whatsappNumber: string;
@@ -117,25 +107,15 @@ export function Footer({ whatsappNumber, onSelectService }: FooterProps) {
             <h2 className="font-sans text-xs font-semibold text-[#E5D2A0] tracking-[0.04em] mb-4">
               Services
             </h2>
-            <ul className="space-y-2.5 text-[13.5px] text-[#F5F0E4]/78">
+            <ul className="space-y-2.5 text-sm text-[#F5F0E4]/78">
               {SERVICES.map((service) => (
                 <li key={service.id}>
                   <button
                     type="button"
                     onClick={() => onSelectService(service.id)}
-                    className="group flex items-center gap-2.5 text-left hover:text-[#E5D2A0] transition-colors cursor-pointer"
+                    className="text-left leading-snug hover:text-[#E5D2A0] transition-colors cursor-pointer"
                   >
-                    <span className="w-7 h-5 rounded-[2px] overflow-hidden border border-[#C6A45A]/28 group-hover:border-[#E5D2A0] shrink-0 transition-colors block bg-[#15382D]">
-                      <img
-                        src={FOOTER_SERVICE_THUMBS[service.id]}
-                        alt=""
-                        aria-hidden="true"
-                        referrerPolicy="no-referrer"
-                        loading="lazy"
-                        className="w-full h-full object-cover scale-[1.08]"
-                      />
-                    </span>
-                    <span className="leading-snug">{service.title}</span>
+                    {service.title}
                   </button>
                 </li>
               ))}

@@ -205,6 +205,7 @@ export const NAV_LINKS = [
   { label: 'Portfolio', href: '#portfolio' },
   { label: 'Process', href: '#process' },
   { label: 'Why Us', href: '#why-us' },
+  { label: 'Reviews', href: '#reviews' },
 ] as const;
 
 export const SERVICES: ServiceItem[] = [

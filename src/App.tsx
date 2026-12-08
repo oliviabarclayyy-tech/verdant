@@ -18,6 +18,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { ProcessSection } from './components/ProcessSection';
 import { WhyChooseUsSection } from './components/WhyChooseUsSection';
+import { ReviewsSection } from './components/ReviewsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
@@ -30,6 +31,7 @@ const SECTION_IDS = [
   'portfolio',
   'process',
   'why-us',
+  'reviews',
   'contact',
 ] as const;
 
@@ -246,6 +248,8 @@ export default function App() {
         <ProcessSection onStartProject={handleStartProject} />
 
         <WhyChooseUsSection />
+
+        <ReviewsSection onStartProject={handleStartProject} />
 
         <ContactSection
           selectedService={selectedService}
