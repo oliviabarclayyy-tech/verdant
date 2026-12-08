@@ -1,0 +1,8 @@
+{
+  "name": "Verdant Studio",
+  "description": "Digital growth, automation, website development, email marketing, YouTube strategy, and ghostwriting studio. Grow Your Business. Elevate Your Digital Presence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
